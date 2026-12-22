@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --color-warm-ivory: #EFEBE4;
+  --color-sand-beige: #C6A47E;
+  --color-walnut-brown: #5A3E2B;
+  --color-charcoal: #181614;
+  --color-off-white: #FAF9F6;
+
+  --color-light-primary: #5A3E2B;
+  --color-light-on-primary: #FAF9F6;
+  --color-light-primary-container: #EFEBE4;
+  --color-light-on-primary-container: #181614;
+  --color-light-secondary: #A37E56;
+  --color-light-on-secondary: #181614;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-container-low: #EFEBE4;
+  --color-light-surface-container: #E5DFD5;
+  --color-light-surface-container-high: #D8D0C3;
+  --color-light-on-surface: #181614;
+  --color-light-on-surface-variant: #4A433C;
+  --color-light-outline: #6E655B;
+  --color-light-outline-variant: #CFC7BB;
+  --color-light-inverse-surface: #181614;
+  --color-light-inverse-on-surface: #FAF9F6;
+  --color-light-error: #9E1B1B;
+  --color-light-on-error: #FFFFFF;
+
+  --font-display: "Libre Bodoni", Georgia, serif;
+  --font-headline: "Libre Bodoni", Georgia, serif;
+  --font-title: "Poppins", system-ui, sans-serif;
+  --font-body: "Poppins", system-ui, sans-serif;
+  --font-label: "Poppins", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
+
+  --ease-state-change: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-image-hover: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+
+  --transition-duration-state-change: 200ms;
+  --transition-duration-image-hover: 500ms;
+  --transition-duration-surface-enter: 300ms;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-warm-ivory);
+    color: var(--color-charcoal);
+  }
+
+  body {
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23484742' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px;
+    appearance: none;
+    padding-right: 40px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-walnut-brown);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes drawer-slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0.8;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawer-slide-in 280ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.animate-modal-in {
+  animation: modal-fade-in 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes soft-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.img-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-light-surface-container) 0%,
+    var(--color-light-surface-container-low) 50%,
+    var(--color-light-surface-container) 100%
+  );
+  background-size: 200% 100%;
+  animation: soft-shimmer 1.6s ease-in-out infinite;
+}

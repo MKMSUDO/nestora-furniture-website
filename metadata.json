@@ -1,0 +1,6 @@
+{
+  "name": "NESTORA",
+  "description": "Digital product catalogue for NESTORA — contemporary architectural furniture and interior objects crafted to order in solid European timbers, natural stone, and tactile textiles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
