@@ -1,4 +1,4 @@
-import { ArrowRight, Bookmark } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import {
   CATEGORIES,
   HOME_HERO_IMAGE,
@@ -10,7 +10,6 @@ import {
 } from '../data/catalogue';
 import { JOURNAL_ARTICLES } from '../data/journal';
 import { HOME_FAQS } from '../data/faqs';
-import { routeToPath } from '../utils/seo';
 import { ResilientImage } from './ResilientImage';
 import { ProductCard } from './ProductCard';
 import { AppLink } from './AppLink';
@@ -108,184 +107,99 @@ export function HomeView({ onNavigate, savedIds, onToggleSave }: HomeViewProps) 
   const gridFeatured = GRID_FEATURE_IDS.map((id) =>
     PRODUCTS.find((p) => p.id === id)
   ).filter((p): p is Product => Boolean(p));
-  const leadSaved = savedIds.has(leadProduct.id);
 
   return (
-    <div className="flex flex-col">
-      {/* 1. Split-Screen Editorial Hero */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 min-h-[560px] lg:min-h-[640px] bg-charcoal text-off-white border-b border-sand-beige/25 items-stretch">
-        <div className="lg:col-span-6 flex flex-col justify-between p-8 md:p-14 lg:p-20 gap-10">
-          <span className="font-label text-[12px] leading-4 font-medium uppercase tracking-[1px] text-sand-beige">
-            Architectural Furniture &amp; Objects
-          </span>
-
-          <div className="flex flex-col gap-6 my-auto py-4">
-            <h1 className="font-display text-[38px] leading-[46px] sm:text-[46px] sm:leading-[54px] lg:text-[58px] lg:leading-[66px] tracking-[-0.6px] font-normal text-off-white max-w-[14ch] text-balance">
-              Designed for the Way You Live.
-            </h1>
-            <p className="font-body text-[16px] leading-[27px] tracking-[0.1px] text-warm-ivory/80 max-w-[46ch] text-pretty">
-              Quiet proportions, honest timber, and quarried stone crafted to order for calm residential interiors. Explore our permanent catalogue of fifteen foundational pieces.
-            </p>
-            <div className="pt-2 flex flex-wrap items-center gap-3.5">
-              <AppLink
-                route={{ page: 'collection', initialCategory: 'all' }}
-                onNavigate={onNavigate}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[2px] bg-sand-beige text-charcoal font-label text-[12px] leading-5 font-medium uppercase tracking-[0.9px] hover:bg-off-white transition-colors duration-200 whitespace-nowrap shrink-0"
-              >
-                <span>Explore Collection</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={1.7} aria-hidden="true" />
-              </AppLink>
-              <AppLink
-                route={{ page: 'about' }}
-                onNavigate={onNavigate}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[2px] border border-off-white/30 bg-transparent text-off-white font-label text-[12px] leading-5 font-medium uppercase tracking-[0.9px] hover:border-sand-beige hover:text-sand-beige transition-colors duration-200 whitespace-nowrap shrink-0"
-              >
-                <span>Discover Our Story</span>
-              </AppLink>
-            </div>
+    <div className="flex flex-col bg-light-surface">
+      {/* 1. Light Editorial Masthead & Panoramic Hero Photograph */}
+      <section className="bg-light-surface">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 pt-10 pb-8 md:pt-16 md:pb-12">
+          <div className="pb-6 mb-8 border-b border-charcoal/12 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] leading-[18px] tracking-[0.55px] uppercase text-light-on-surface-variant tabular-nums">
+            <span>412 Mercer Street · New York</span>
+            <span>{PRODUCTS.length} Permanent Editions</span>
           </div>
 
-          <div className="pt-6 border-t border-off-white/15 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] leading-[18px] tracking-[0.5px] text-warm-ivory/65 tabular-nums">
-            <span>412 MERCER STREET · NEW YORK</span>
-            <span>{PRODUCTS.length} PERMANENT EDITIONS</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+            <div className="lg:col-span-7 flex flex-col gap-3">
+              <span className="font-label text-[11px] md:text-[12px] leading-4 font-medium uppercase tracking-[1px] text-light-primary">
+                Architectural Furniture &amp; Objects
+              </span>
+              <h1 className="font-display text-[40px] leading-[48px] sm:text-[52px] sm:leading-[60px] lg:text-[64px] lg:leading-[72px] tracking-[-0.6px] font-normal text-charcoal max-w-[14ch] text-balance">
+                Designed for the Way You Live.
+              </h1>
+            </div>
+
+            <div className="lg:col-span-5 flex flex-col gap-6 lg:pb-1.5">
+              <p className="font-body text-[15px] md:text-[16px] leading-[26px] text-light-on-surface-variant max-w-[46ch] text-pretty">
+                Quiet proportions, honest timber, and quarried stone crafted to order for calm residential interiors. Explore our permanent catalogue of fifteen foundational pieces.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <AppLink
+                  route={{ page: 'collection', initialCategory: 'all' }}
+                  onNavigate={onNavigate}
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[2px] bg-charcoal text-off-white font-label text-[12px] leading-5 font-medium uppercase tracking-[0.9px] hover:bg-light-primary transition-colors duration-200 whitespace-nowrap shrink-0"
+                >
+                  <span>Explore Collection</span>
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                </AppLink>
+                <AppLink
+                  route={{ page: 'about' }}
+                  onNavigate={onNavigate}
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[2px] border border-charcoal/25 bg-transparent text-charcoal font-label text-[12px] leading-5 font-medium uppercase tracking-[0.9px] hover:border-charcoal transition-colors duration-200 whitespace-nowrap shrink-0"
+                >
+                  <span>Discover Our Story</span>
+                </AppLink>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="lg:col-span-6 min-h-[360px] sm:min-h-[440px] lg:min-h-[640px] overflow-hidden bg-light-surface-container">
-          <ResilientImage
-            src={HOME_HERO_IMAGE}
-            alt="Sunlit architectural gallery residence featuring NESTORA modern furniture, stone surfaces, and warm natural shadows"
-            fallbackLabel="NESTORA Studio"
-            loading="eager"
-            fetchPriority="high"
-            className="w-full h-full object-cover"
-          />
+        <div className="max-w-[1440px] mx-auto px-0 sm:px-6 md:px-12">
+          <div className="w-full aspect-[16/10] sm:aspect-[16/9] lg:aspect-[21/9] lg:max-h-[640px] overflow-hidden bg-light-surface-container-low">
+            <ResilientImage
+              src={HOME_HERO_IMAGE}
+              alt="Sunlit architectural gallery residence featuring NESTORA modern furniture, stone surfaces, and warm natural shadows"
+              fallbackLabel="NESTORA Studio"
+              loading="eager"
+              fetchPriority="high"
+              className="w-full h-full object-cover object-center"
+            />
+          </div>
         </div>
       </section>
 
       {/* 2. Featured Collection — Lead Spotlight + Curated 3-Column Grid */}
-      <section className="py-20 md:py-28 bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-[1360px] mx-auto px-6 md:px-12 flex flex-col gap-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-light-outline-variant">
+      <section className="py-20 md:py-24 lg:py-28 bg-light-surface">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-12 lg:gap-16">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-charcoal/12">
             <div className="flex flex-col gap-1.5">
-              <span className="font-label text-[12px] uppercase tracking-[0.9px] font-medium text-light-primary">
+              <span className="font-label text-[11px] md:text-[12px] uppercase tracking-[1px] font-medium text-light-primary">
                 Signature Editions
               </span>
-              <h2 className="font-display text-[30px] leading-[38px] md:text-[40px] md:leading-[48px] tracking-[-0.3px] font-normal text-charcoal">
+              <h2 className="font-display text-[32px] leading-[40px] md:text-[42px] md:leading-[50px] tracking-[-0.4px] font-normal text-charcoal">
                 Featured Collection
               </h2>
             </div>
             <AppLink
               route={{ page: 'collection', initialCategory: 'all' }}
               onNavigate={onNavigate}
-              className="inline-flex items-center gap-1.5 font-label text-[12px] uppercase tracking-[0.8px] font-medium text-light-primary hover:text-charcoal transition-colors w-fit whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 font-label text-[12px] uppercase tracking-[0.85px] font-medium text-charcoal hover:text-light-primary transition-colors w-fit whitespace-nowrap shrink-0"
             >
               <span>View All {PRODUCTS.length} Pieces</span>
-              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.8} aria-hidden="true" />
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.7} aria-hidden="true" />
             </AppLink>
           </div>
 
-          {/* Large Editorial Spotlight Piece */}
-          <article className="group grid grid-cols-1 lg:grid-cols-12 bg-light-surface-container-low border border-light-outline-variant hover:border-charcoal transition-colors duration-200 overflow-hidden items-stretch">
-            <AppLink
-              route={{ page: 'product', productId: leadProduct.id }}
-              onNavigate={onNavigate}
-              aria-label={`View ${leadProduct.name}`}
-              className="lg:col-span-7 aspect-[4/3] lg:aspect-auto lg:min-h-[420px] overflow-hidden bg-light-surface-container block"
-            >
-              <ResilientImage
-                src={leadProduct.image}
-                alt={leadProduct.imageAlt}
-                fallbackLabel={leadProduct.name}
-                loading="lazy"
-                className="w-full h-full object-cover transform-gpu transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-              />
-            </AppLink>
+          <ProductCard
+            product={leadProduct}
+            featured
+            headingLevel="h3"
+            isSaved={savedIds.has(leadProduct.id)}
+            onSelect={(id) => onNavigate({ page: 'product', productId: id })}
+            onToggleSave={onToggleSave}
+          />
 
-            <div className="lg:col-span-5 p-8 md:p-10 lg:p-12 flex flex-col justify-between gap-8">
-              <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-label text-[12px] uppercase tracking-[0.8px] font-medium text-light-primary">
-                    {leadProduct.category} · Spotlight
-                  </span>
-                  <span className="font-mono text-[12px] tracking-[0.4px] text-light-on-surface-variant tabular-nums">
-                    {leadProduct.refId}
-                  </span>
-                </div>
-
-                <AppLink
-                  route={{ page: 'product', productId: leadProduct.id }}
-                  onNavigate={onNavigate}
-                  className="text-left w-fit"
-                >
-                  <h3 className="font-display text-[28px] leading-[36px] md:text-[34px] md:leading-[42px] font-normal text-charcoal group-hover:text-light-primary transition-colors text-balance">
-                    {leadProduct.name}
-                  </h3>
-                </AppLink>
-
-                <p className="font-body text-[15px] leading-[25px] text-light-on-surface-variant text-pretty">
-                  {leadProduct.fullDescription}
-                </p>
-
-                <div className="pt-2 flex flex-col gap-1 font-body text-[13px] text-light-on-surface-variant">
-                  <span>{leadProduct.origin} · {leadProduct.leadTime}</span>
-                  <span>Shown in {leadProduct.finishes[0].name}</span>
-                </div>
-              </div>
-
-              <div className="pt-6 border-t border-light-outline-variant flex items-center justify-between gap-4">
-                <a
-                  href={routeToPath({ page: 'product', productId: leadProduct.id })}
-                  onClick={(e) => {
-                    if (
-                      e.button === 0 &&
-                      !e.metaKey &&
-                      !e.ctrlKey &&
-                      !e.shiftKey &&
-                      !e.altKey
-                    ) {
-                      e.preventDefault();
-                      onNavigate({ page: 'product', productId: leadProduct.id });
-                    }
-                  }}
-                  className="inline-flex items-center gap-2 font-label text-[13px] uppercase tracking-[0.8px] font-medium text-charcoal hover:text-light-primary transition-colors whitespace-nowrap"
-                >
-                  <span>View Specification</span>
-                  <ArrowRight
-                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-                    strokeWidth={1.7}
-                    aria-hidden="true"
-                  />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => onToggleSave(leadProduct)}
-                  aria-label={
-                    leadSaved
-                      ? `Remove ${leadProduct.name} from shortlist`
-                      : `Save ${leadProduct.name} to shortlist`
-                  }
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[2px] border font-label text-[11px] uppercase tracking-[0.7px] transition-colors whitespace-nowrap shrink-0 ${
-                    leadSaved
-                      ? 'border-light-primary bg-light-primary text-light-on-primary'
-                      : 'border-charcoal/20 bg-light-surface text-charcoal hover:border-light-primary hover:text-light-primary'
-                  }`}
-                >
-                  <Bookmark
-                    className="w-3.5 h-3.5"
-                    strokeWidth={1.6}
-                    fill={leadSaved ? 'currentColor' : 'none'}
-                    aria-hidden="true"
-                  />
-                  <span>{leadSaved ? 'Saved' : 'Save'}</span>
-                </button>
-              </div>
-            </div>
-          </article>
-
-          {/* 3-Column Curated Product Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 xl:gap-x-12 gap-y-14 lg:gap-y-16 items-stretch">
             {gridFeatured.map((product) => (
               <ProductCard
                 key={product.id}
@@ -300,24 +214,24 @@ export function HomeView({ onNavigate, savedIds, onToggleSave }: HomeViewProps) 
         </div>
       </section>
 
-      {/* 3. Curated Rooms Directory */}
-      <section className="py-20 md:py-28 bg-light-surface-container-low border-b border-light-outline-variant">
-        <div className="max-w-[1360px] mx-auto px-6 md:px-12 flex flex-col gap-12">
+      {/* 3. Curated Rooms Directory — Borderless Editorial Plates */}
+      <section className="py-20 md:py-24 lg:py-28 bg-light-surface-container-low border-t border-charcoal/10">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-12 lg:gap-14">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-charcoal/12">
             <div className="flex flex-col gap-1.5">
-              <span className="font-label text-[12px] uppercase tracking-[0.9px] font-medium text-light-primary">
+              <span className="font-label text-[11px] md:text-[12px] uppercase tracking-[1px] font-medium text-light-primary">
                 Browse by Space
               </span>
-              <h2 className="font-display text-[30px] leading-[38px] md:text-[40px] md:leading-[48px] tracking-[-0.3px] font-normal text-charcoal">
+              <h2 className="font-display text-[32px] leading-[40px] md:text-[42px] md:leading-[50px] tracking-[-0.4px] font-normal text-charcoal">
                 Curated Rooms
               </h2>
             </div>
-            <p className="font-body text-[14px] leading-[22px] text-light-on-surface-variant max-w-sm">
+            <p className="font-body text-[14.5px] leading-[23px] text-light-on-surface-variant max-w-sm text-pretty">
               Architectural silhouettes composed across four residential environments.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-14 gap-y-14 lg:gap-y-16">
             {CATEGORIES.map((category) => {
               const room = ROOM_METADATA[category];
               const count = PRODUCTS.filter((p) => p.category === category).length;
@@ -326,27 +240,27 @@ export function HomeView({ onNavigate, savedIds, onToggleSave }: HomeViewProps) 
                   key={category}
                   route={{ page: 'room', category }}
                   onNavigate={onNavigate}
-                  className="group text-left flex flex-col bg-light-surface border border-light-outline-variant hover:border-charcoal transition-colors duration-200 overflow-hidden"
+                  className="group text-left flex flex-col h-full"
                 >
                   <div className="aspect-[16/10] w-full overflow-hidden bg-light-surface-container">
                     <ResilientImage
                       src={room.heroImage}
                       alt={room.heroAlt}
                       fallbackLabel={category}
-                      className="w-full h-full object-cover transform-gpu transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      className="w-full h-full object-cover object-center transform-gpu transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                     />
                   </div>
-                  <div className="p-6 md:p-7 flex items-center justify-between gap-4">
-                    <div>
-                      <p className="font-label text-[11px] uppercase tracking-[0.9px] text-light-primary mb-1 tabular-nums">
+                  <div className="pt-5 pb-4 border-b border-charcoal/12 flex items-end justify-between gap-4 mt-auto">
+                    <div className="flex flex-col gap-1">
+                      <span className="font-label text-[11px] leading-4 font-medium uppercase tracking-[0.95px] text-light-primary tabular-nums">
                         {room.subtitle} · {count} {count === 1 ? 'Piece' : 'Pieces'}
-                      </p>
-                      <h3 className="font-headline text-[24px] leading-[32px] font-normal text-charcoal group-hover:text-light-primary transition-colors">
+                      </span>
+                      <h3 className="font-display text-[26px] leading-[34px] md:text-[30px] md:leading-[38px] font-normal text-charcoal group-hover:text-light-primary transition-colors duration-200">
                         {category}
                       </h3>
                     </div>
                     <ArrowRight
-                      className="w-5 h-5 text-charcoal group-hover:text-light-primary group-hover:translate-x-1 transition-all duration-200 shrink-0"
+                      className="w-4 h-4 mb-2 text-charcoal/70 group-hover:text-light-primary group-hover:translate-x-1 transition-all duration-200 shrink-0"
                       strokeWidth={1.6}
                       aria-hidden="true"
                     />
@@ -359,11 +273,11 @@ export function HomeView({ onNavigate, savedIds, onToggleSave }: HomeViewProps) 
       </section>
 
       {/* 4. Brand Story & Material Craftsmanship */}
-      <section className="py-20 md:py-28 bg-charcoal text-off-white">
-        <div className="max-w-[1360px] mx-auto px-6 md:px-12 flex flex-col gap-16">
+      <section className="py-20 md:py-24 lg:py-28 bg-charcoal text-off-white">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-16 lg:gap-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <div className="lg:col-span-5 flex flex-col gap-5">
-              <span className="font-label text-[12px] uppercase tracking-[0.9px] font-medium text-sand-beige">
+              <span className="font-label text-[11px] md:text-[12px] uppercase tracking-[1px] font-medium text-sand-beige">
                 Brand Story &amp; Material Ethos
               </span>
               <h2 className="font-display text-[32px] leading-[40px] md:text-[42px] md:leading-[50px] tracking-[-0.4px] font-normal text-off-white text-balance">
@@ -379,7 +293,7 @@ export function HomeView({ onNavigate, savedIds, onToggleSave }: HomeViewProps) 
                   className="inline-flex items-center gap-2 font-label text-[12px] uppercase tracking-[0.9px] font-medium text-sand-beige hover:text-off-white transition-colors w-fit whitespace-nowrap"
                 >
                   <span>Discover Our Story</span>
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.7} aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
                 </AppLink>
                 <AppLink
                   route={{ page: 'blog' }}
@@ -392,30 +306,30 @@ export function HomeView({ onNavigate, savedIds, onToggleSave }: HomeViewProps) 
             </div>
 
             <figure className="lg:col-span-7 flex flex-col gap-3">
-              <div className="aspect-[4/3] w-full overflow-hidden border border-off-white/15 bg-charcoal">
+              <div className="aspect-[16/11] w-full overflow-hidden bg-charcoal">
                 <ResilientImage
                   src={BRAND_STORY_IMAGE}
                   alt="NESTORA design studio material table with solid walnut joinery samples, raw Roman travertine blocks, Belgian linen swatches, and brushed bronze hardware"
                   fallbackLabel="NESTORA Atelier"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                 />
               </div>
-              <figcaption className="font-body text-[12px] leading-[18px] text-warm-ivory/60 italic">
+              <figcaption className="font-body text-[12.5px] leading-[20px] text-warm-ivory/60 italic">
                 Material study table — solid walnut joinery, unfilled Roman travertine, Belgian flax linen, and milled bronze hardware.
               </figcaption>
             </figure>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
             {MATERIAL_PILLARS.map((pillar) => (
               <div
                 key={pillar.index}
-                className="pt-6 border-t border-off-white/20 flex flex-col gap-2.5"
+                className="pt-6 border-t border-off-white/15 flex flex-col gap-2.5"
               >
-                <span className="font-mono text-[12px] text-sand-beige tabular-nums">
+                <span className="font-mono text-[11px] text-sand-beige tabular-nums">
                   {pillar.index}
                 </span>
-                <h3 className="font-headline text-[21px] leading-[29px] font-normal text-off-white">
+                <h3 className="font-display text-[22px] leading-[30px] font-normal text-off-white">
                   {pillar.title}
                 </h3>
                 <p className="font-body text-[14px] leading-[23px] text-warm-ivory/75">
@@ -428,57 +342,51 @@ export function HomeView({ onNavigate, savedIds, onToggleSave }: HomeViewProps) 
       </section>
 
       {/* 5. Interior Inspiration Editorial Gallery */}
-      <section className="py-20 md:py-28 bg-light-surface-container-low border-b border-light-outline-variant">
-        <div className="max-w-[1360px] mx-auto px-6 md:px-12 flex flex-col gap-12">
+      <section className="py-20 md:py-24 lg:py-28 bg-light-surface">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-12 lg:gap-14">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-charcoal/12">
             <div className="flex flex-col gap-1.5">
-              <span className="font-label text-[12px] uppercase tracking-[0.9px] font-medium text-light-primary">
+              <span className="font-label text-[11px] md:text-[12px] uppercase tracking-[1px] font-medium text-light-primary">
                 Interior Inspiration
               </span>
-              <h2 className="font-display text-[30px] leading-[38px] md:text-[40px] md:leading-[48px] tracking-[-0.3px] font-normal text-charcoal">
+              <h2 className="font-display text-[32px] leading-[40px] md:text-[42px] md:leading-[50px] tracking-[-0.4px] font-normal text-charcoal">
                 Spaces Shaped by Quiet Form
               </h2>
             </div>
-            <p className="font-body text-[14px] leading-[22px] text-light-on-surface-variant max-w-sm">
+            <p className="font-body text-[14.5px] leading-[23px] text-light-on-surface-variant max-w-sm text-pretty">
               Residential studies exploring daylight, circulation, and honest natural material pairings.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-10 lg:gap-x-12 gap-y-14 lg:gap-y-16">
             {INSPIRATION_PLATES.map((plate) => (
               <AppLink
                 key={plate.id}
                 route={{ page: 'room', category: plate.category }}
                 onNavigate={onNavigate}
-                className={`group flex flex-col gap-3.5 text-left ${
+                className={`group flex flex-col gap-4 text-left ${
                   plate.span === 'wide' ? 'lg:col-span-7' : 'lg:col-span-5'
                 }`}
               >
-                <div
-                  className={`w-full overflow-hidden border border-light-outline-variant bg-light-surface-container ${
-                    plate.span === 'wide'
-                      ? 'aspect-[16/10]'
-                      : 'aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[340px]'
-                  }`}
-                >
+                <div className="w-full aspect-[4/3] lg:aspect-auto lg:h-[460px] xl:h-[500px] overflow-hidden bg-light-surface-container-low">
                   <ResilientImage
                     src={plate.image}
                     alt={plate.alt}
                     fallbackLabel={plate.title}
-                    className="w-full h-full object-cover transform-gpu transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                    className="w-full h-full object-cover object-center transform-gpu transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="flex items-baseline justify-between gap-4 pt-0.5">
+                <div className="flex items-end justify-between gap-4 pb-3 border-b border-charcoal/12">
                   <div className="flex flex-col gap-0.5 min-w-0">
-                    <h3 className="font-display text-[21px] leading-[28px] font-normal text-charcoal group-hover:text-light-primary transition-colors">
+                    <h3 className="font-display text-[22px] leading-[30px] md:text-[24px] md:leading-[32px] font-normal text-charcoal group-hover:text-light-primary transition-colors duration-200">
                       {plate.title}
                     </h3>
-                    <span className="font-body text-[13px] text-light-on-surface-variant">
+                    <span className="font-body text-[13.5px] text-light-on-surface-variant">
                       {plate.caption}
                     </span>
                   </div>
                   <ArrowRight
-                    className="w-4 h-4 text-charcoal/70 group-hover:text-light-primary group-hover:translate-x-1 transition-all duration-200 shrink-0"
+                    className="w-4 h-4 mb-1.5 text-charcoal/70 group-hover:text-light-primary group-hover:translate-x-1 transition-all duration-200 shrink-0"
                     strokeWidth={1.6}
                     aria-hidden="true"
                   />
@@ -489,56 +397,63 @@ export function HomeView({ onNavigate, savedIds, onToggleSave }: HomeViewProps) 
         </div>
       </section>
 
-      {/* 6. From the Journal */}
-      <section className="py-20 md:py-28 bg-light-surface border-t border-light-outline-variant">
-        <div className="max-w-[1360px] mx-auto px-6 md:px-12 flex flex-col gap-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-light-outline-variant">
+      {/* 6. From the Journal — Magazine Layout matching BlogView */}
+      <section className="py-20 md:py-24 lg:py-28 bg-light-surface-container-low border-t border-charcoal/10">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-12 lg:gap-14">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-charcoal/12">
             <div className="flex flex-col gap-1.5">
-              <span className="font-label text-[12px] uppercase tracking-[0.9px] font-medium text-light-primary">
+              <span className="font-label text-[11px] md:text-[12px] uppercase tracking-[1px] font-medium text-light-primary">
                 The Journal
               </span>
-              <h2 className="font-display text-[30px] leading-[38px] md:text-[40px] md:leading-[48px] tracking-[-0.3px] font-normal text-charcoal">
+              <h2 className="font-display text-[32px] leading-[40px] md:text-[42px] md:leading-[50px] tracking-[-0.4px] font-normal text-charcoal">
                 Essays on Material &amp; Form
               </h2>
             </div>
             <AppLink
               route={{ page: 'blog' }}
               onNavigate={onNavigate}
-              className="inline-flex items-center gap-1.5 font-label text-[12px] uppercase tracking-[0.8px] font-medium text-light-primary hover:text-charcoal transition-colors w-fit whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 font-label text-[12px] uppercase tracking-[0.85px] font-medium text-charcoal hover:text-light-primary transition-colors w-fit whitespace-nowrap shrink-0"
             >
               <span>Read Journal</span>
-              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.8} aria-hidden="true" />
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.7} aria-hidden="true" />
             </AppLink>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 xl:gap-x-12 gap-y-14 items-stretch">
             {JOURNAL_ARTICLES.map((article) => (
               <AppLink
                 key={article.id}
                 route={{ page: 'article', articleId: article.id }}
                 onNavigate={onNavigate}
-                className="group text-left bg-light-surface-container-low border border-light-outline-variant hover:border-charcoal transition-colors duration-200 overflow-hidden flex flex-col"
+                className="group text-left flex flex-col h-full"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
                   <ResilientImage
                     src={article.coverImage}
                     alt={article.coverAlt}
                     fallbackLabel={article.title}
-                    className="w-full h-full object-cover transform-gpu transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                    className="w-full h-full object-cover object-center transform-gpu transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="p-6 md:p-7 flex flex-col justify-between flex-1 gap-4">
+                <div className="pt-5 pb-4 border-b border-charcoal/12 flex flex-col justify-between flex-1 gap-4">
                   <div className="flex flex-col gap-2">
-                    <span className="font-label text-[11px] uppercase tracking-[0.8px] text-light-primary">
+                    <span className="font-label text-[11px] uppercase tracking-[0.9px] font-medium text-light-primary">
                       {article.category} · {article.readTime}
                     </span>
-                    <h3 className="font-display text-[20px] leading-[28px] font-normal text-charcoal group-hover:text-light-primary transition-colors text-balance">
+                    <h3 className="font-display text-[22px] leading-[30px] font-normal text-charcoal group-hover:text-light-primary transition-colors duration-200 text-balance">
                       {article.title}
                     </h3>
                   </div>
-                  <span className="font-body text-[12px] text-light-on-surface-variant">
-                    {article.author} · {article.publishedAt}
-                  </span>
+                  <div className="flex items-center justify-between gap-3 pt-1">
+                    <span className="font-body text-[12.5px] text-light-on-surface-variant">
+                      {article.author} · {article.publishedAt}
+                    </span>
+                    <ArrowRight
+                      className="w-3.5 h-3.5 text-charcoal/65 group-hover:text-light-primary group-hover:translate-x-1 transition-all duration-200 shrink-0"
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
+                  </div>
                 </div>
               </AppLink>
             ))}
@@ -547,7 +462,7 @@ export function HomeView({ onNavigate, savedIds, onToggleSave }: HomeViewProps) 
       </section>
 
       {/* 7. Frequently Asked Questions */}
-      <FaqSection items={HOME_FAQS} onNavigate={onNavigate} surface="linen" />
+      <FaqSection items={HOME_FAQS} onNavigate={onNavigate} surface="light" />
     </div>
   );
 }
